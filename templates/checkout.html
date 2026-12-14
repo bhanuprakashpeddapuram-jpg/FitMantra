@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>FitMantra - Secure Payment</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .payment-box {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #222;
+        }
+
+        .price {
+            font-size: 30px;
+            font-weight: bold;
+            color: #16a34a;
+            margin: 20px 0;
+        }
+
+        button {
+            background: #16a34a;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .note {
+            color: #777;
+            font-size: 13px;
+            margin-top: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="payment-box">
+
+    <h2>FitMantra Membership</h2>
+
+    <h3>{{ plan.plan_name }} Plan</h3>
+
+    <div class="price">
+        ₹{{ "%.2f"|format(plan.price) }}
+    </div>
+
+    <p>Duration: {{ plan.duration_months }} month(s)</p>
+
+    <button id="pay-button" type="button">
+        Pay Now
+    </button>
+
+    <p class="note">
+        Secure payment powered by Razorpay Test Mode.
+    </p>
+    <div id="payment-message"
+         style="display:none; margin-top:15px; color:#dc2626; font-size:14px;">
+    </div>
+
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+    const payButton = document.getElementById("pay-button");
+
+    payButton.addEventListener("click", function () {
+
+        payButton.disabled = true;
+        payButton.textContent = "Opening payment...";
+
+        const options = {
+            key: "{{ razorpay_key }}",
+            amount: "{{ amount }}",
+            currency: "INR",
+            name: "FitMantra",
+            description: "{{ plan.plan_name }} Membership",
+            order_id: "{{ order_id }}",
+
+            handler: async function (response) {
+
+                try {
+                    const csrfToken = document.querySelector(
+                        'meta[name="csrf-token"]'
+                    ).getAttribute("content");
+
+                    const result = await fetch(
+                        "{{ url_for('verify_payment') }}",
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "X-CSRFToken": csrfToken
+                            },
+                            body: JSON.stringify({
+                                razorpay_order_id: response.razorpay_order_id,
+                                razorpay_payment_id: response.razorpay_payment_id,
+                                razorpay_signature: response.razorpay_signature
+                            })
+                        }
+                    );
+
+                    const data = await result.json();
+
+                    if (result.ok && data.success) {
+                        window.location.href = data.redirect_url;
+                    } else {
+                        alert(data.message || "Payment verification failed.");
+                        payButton.disabled = false;
+                        payButton.textContent = "Pay Now";
+                    }
+
+                } catch (error) {
+                    alert("Unable to verify payment. Please contact support.");
+                    payButton.disabled = false;
+                    payButton.textContent = "Pay Now";
+                }
+            },
+
+            modal: {
+                ondismiss: function () {
+                    payButton.disabled = false;
+                    payButton.textContent = "Pay Now";
+                }
+            },
+
+            theme: {
+                color: "#16a34a"
+            }
+        };
+
+        const razorpay = new Razorpay(options);
+
+razorpay.on("payment.failed", async function (response) {
+
+    const messageBox = document.getElementById("payment-message");
+
+    messageBox.style.display = "block";
+    messageBox.textContent = "Payment failed. Updating payment status...";
+
+    const orderId = response.error.metadata?.order_id;
+    const paymentId = response.error.metadata?.payment_id;
+
+    try {
+        if (orderId && paymentId) {
+
+            const result = await fetch("/payment-failed", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": csrfToken
+                },
+                body: JSON.stringify({
+                    razorpay_order_id: orderId,
+                    razorpay_payment_id: paymentId
+                })
+            });
+
+            const data = await result.json();
+
+            if (!result.ok || !data.success) {
+                throw new Error(data.message || "Unable to update payment status.");
+            }
+        }
+
+        messageBox.textContent =
+            response.error.description || "Payment failed. Please try again.";
+
+    } catch (error) {
+        console.error("Payment failure update error:", error);
+        messageBox.textContent =
+            "Payment failed. We could not update its status. Please contact support.";
+    }
+
+    payButton.disabled = false;
+    payButton.textContent = "Try Again";
+});
+
+
+        
+
+        razorpay.open();
+    });
+</script>
+
+</body>
+</html>

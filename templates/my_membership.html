@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Membership | FitMantra</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101010;
+            color: #fff;
+            min-height: 100vh;
+            padding: 35px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+            margin: 35px auto;
+            background: #1b1b1b;
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Header */
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-header .tagline {
+            color: #FF6B00;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 32px;
+        }
+
+        h1 span {
+            color: #FF6B00;
+        }
+
+        /* Membership details */
+
+        .membership-details {
+            background: #222;
+            border: 1px solid #383838;
+            border-radius: 12px;
+            padding: 10px 22px;
+        }
+
+        .detail {
+            padding: 18px 0;
+            border-bottom: 1px solid #383838;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .detail:last-child {
+            border-bottom: none;
+        }
+
+        .detail span:first-child {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .detail span:last-child {
+            color: #FF6B00;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            color: #FF6B00;
+        }
+
+        /* Actions */
+
+        .actions {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #383838;
+        }
+
+        .actions h3 {
+            color: #FF6B00;
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .actions label {
+            display: block;
+            margin-bottom: 10px;
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px;
+            background: #292929;
+            color: #fff;
+            border: 1px solid #484848;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        select:focus {
+            border-color: #FF6B00;
+        }
+
+        button, .choose-btn {
+            display: inline-block;
+            padding: 13px 22px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            transition: 0.3s ease;
+        }
+
+        .renew-btn, .choose-btn {
+            background: #FF6B00;
+            color: #111;
+        }
+
+        .renew-btn:hover, .choose-btn:hover {
+            background: #e65f00;
+            transform: translateY(-2px);
+        }
+
+        .cancel-btn {
+            background: #dc3545;
+            color: #fff;
+            margin-top: 22px;
+        }
+
+        .cancel-btn:hover {
+            background: #b02a37;
+        }
+
+        /* Empty membership */
+
+        .empty-state {
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .empty-state h2 {
+            color: #FF6B00;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        /* Navigation */
+
+        .back {
+            display: block;
+            width: fit-content;
+            margin: 30px auto 0;
+            color: #FF6B00;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .back:hover {
+            color: #fff;
+        }
+
+        /* Tablet and mobile */
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                margin: 20px auto;
+                padding: 25px 18px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .membership-details {
+                padding: 5px 15px;
+            }
+
+            .detail {
+                padding: 15px 0;
+                gap: 10px;
+            }
+
+            .detail span:first-child,
+            .detail span:last-child {
+                font-size: 13px;
+            }
+
+            .actions h3 {
+                font-size: 19px;
+            }
+
+            .renew-btn,
+            .choose-btn,
+            .cancel-btn {
+                width: 100%;
+            }
+
+            .cancel-btn {
+                margin-top: 18px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .detail {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 7px;
+            }
+
+            .detail span:last-child {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="page-header">
+            <p class="tagline">Your Fitness Journey</p>
+            <h1>My <span>Membership</span></h1>
+        </header>
+
+        {% if membership %}
+
+            <section class="membership-details">
+
+                <div class="detail">
+                    <span>Plan Name</span>
+                    <span>{{ membership.plan_name }}</span>
+                </div>
+
+                <div class="detail">
+                    <span>Membership Price</span>
+                    <span>₹{{ membership.price }}</span>
+                </div>
+
+                <div class="detail">
+                    <span>Start Date</span>
+                    <span>{{ membership.start_date }}</span>
+                </div>
+
+                <div class="detail">
+                    <span>Expiry Date</span>
+                    <span>{{ membership.end_date }}</span>
+                </div>
+
+                <div class="detail">
+                    <span>Payment Status</span>
+                    <span>{{ membership.payment_status }}</span>
+                </div>
+
+                <div class="detail">
+                    <span>Membership Status</span>
+                    <span class="status">
+                        {{ membership.membership_status }}
+                    </span>
+                </div>
+
+            </section>
+
+            {% if membership.membership_status == 'Active' %}
+
+                <form action="{{ url_for('cancel_membership') }}"
+                      method="POST"
+                      onsubmit="return confirm('Are you sure you want to cancel your membership?');">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit" class="cancel-btn">
+                        Cancel Membership
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+            {% if membership.membership_status in ['Active', 'Expired', 'Cancelled'] %}
+
+                <section class="actions">
+
+                    <h3>Renew Membership</h3>
+
+                    <form action="{{ url_for('renew_membership') }}"
+                          method="POST">
+
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="{{ csrf_token() }}">
+
+                        <label for="plan_id">
+                            Choose a renewal plan
+                        </label>
+
+                        <select name="plan_id" id="plan_id" required>
+
+                            <option value="">Select a plan</option>
+
+                            {% for plan in plans %}
+                                <option value="{{ plan.id }}">
+                                    {{ plan.plan_name }} - ₹{{ plan.price }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+
+                        <button type="submit" class="renew-btn">
+                            Renew Membership
+                        </button>
+
+                    </form>
+
+                </section>
+
+            {% endif %}
+
+        {% else %}
+
+            <section class="empty-state">
+
+                <h2>No Membership Found</h2>
+
+                <p>
+                    You have not selected any membership plan yet.
+                    Choose a plan and start your fitness journey with FitMantra.
+                </p>
+
+                <a href="{{ url_for('memberships') }}"
+                   class="choose-btn">
+                    Choose Membership Plan
+                </a>
+
+            </section>
+
+        {% endif %}
+
+        <a href="{{ url_for('dashboard') }}" class="back">
+            ← Back to Dashboard
+        </a>
+
+    </main>
+
+</body>
+</html>

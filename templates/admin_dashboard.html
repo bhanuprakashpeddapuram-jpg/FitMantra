@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | FitMantra</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101010;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: #1b1b1b;
+            border-bottom: 1px solid #333;
+            padding: 18px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #FF6B00;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .admin-label {
+            display: block;
+            color: #999;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-actions a {
+            text-decoration: none;
+            color: #fff;
+            background: #292929;
+            padding: 10px 16px;
+            border-radius: 7px;
+            border: 1px solid #444;
+            transition: 0.3s;
+        }
+
+        .header-actions a:hover {
+            background: #FF6B00;
+            border-color: #FF6B00;
+        }
+
+        .header-actions .logout {
+            background: #d32f2f;
+            border-color: #d32f2f;
+        }
+
+        .header-actions .logout:hover {
+            background: #b71c1c;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 40px 25px;
+        }
+
+        .welcome {
+            margin-bottom: 35px;
+        }
+
+        .welcome h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .welcome h1 span {
+            color: #FF6B00;
+        }
+
+        .welcome p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        .section-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #eee;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 25px;
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+            min-height: 215px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #FF6B00;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #382416;
+            color: #FF8A36;
+            border-radius: 10px;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .card a {
+            display: inline-block;
+            align-self: flex-start;
+            margin-top: 20px;
+            padding: 10px 17px;
+            background: #FF6B00;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .card a:hover {
+            background: #e65c00;
+        }
+
+        .footer {
+            border-top: 1px solid #333;
+            text-align: center;
+            padding: 22px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 16px;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .header-actions {
+                width: 100%;
+            }
+
+            .container {
+                padding: 28px 15px;
+            }
+
+            .welcome h1 {
+                font-size: 25px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .card {
+                min-height: 190px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div>
+            <div class="logo">FitMantra</div>
+            <span class="admin-label">ADMIN CONTROL PANEL</span>
+        </div>
+
+        <div class="header-actions">
+            <a href="{{ url_for('dashboard') }}">User Dashboard</a>
+            <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h1>Welcome, <span>Admin!</span></h1>
+
+            <p>
+                Manage your FitMantra fitness platform,
+                customers, trainers, memberships and bookings
+                from one place.
+            </p>
+        </section>
+
+        <h2 class="section-title">Platform Management</h2>
+
+        <section class="cards">
+
+            <div class="card">
+                <div class="card-icon">👥</div>
+                <h3>Manage Users</h3>
+                <p>
+                    View registered customers and manage
+                    user accounts.
+                </p>
+                <a href="{{ url_for('admin_users') }}">
+                    View Users
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💳</div>
+                <h3>Membership Plans</h3>
+                <p>
+                    Manage fitness membership plans,
+                    pricing and subscription options.
+                </p>
+                <a href="{{ url_for('admin_memberships') }}">
+                    Manage Plans
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🏋️</div>
+                <h3>Manage Trainers</h3>
+                <p>
+                    View trainer profiles and manage
+                    trainer information.
+                </p>
+                <a href="{{ url_for('admin_trainers') }}">
+                    Manage Trainers
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📅</div>
+                <h3>Trainer Bookings</h3>
+                <p>
+                    Review customer appointments and
+                    manage booking requests.
+                </p>
+                <a href="{{ url_for('admin_bookings') }}">
+                    Manage Bookings
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🔄</div>
+                <h3>Rescheduling Requests</h3>
+                <p>
+                    Review appointment change requests
+                    and approve or reject them.
+                </p>
+                <a href="{{ url_for('admin_reschedule_requests') }}">
+                    View Requests
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        FitMantra Admin Panel | Manage Your Fitness Platform
+    </footer>
+
+</body>
+</html>

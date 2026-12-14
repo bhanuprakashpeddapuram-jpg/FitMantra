@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership Plans | FitMantra</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101010;
+            color: #fff;
+            min-height: 100vh;
+            padding: 35px 20px 50px;
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* Header */
+
+        .page-header {
+            text-align: center;
+            margin: 25px 0 55px;
+        }
+
+        .page-header .tagline {
+            color: #FF6B00;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .page-header h1 {
+            font-size: clamp(30px, 5vw, 45px);
+            margin-bottom: 15px;
+        }
+
+        .page-header h1 span {
+            color: #FF6B00;
+        }
+
+        .subtitle {
+            color: #aaa;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        /* Membership Cards */
+
+        .plans {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        .plan-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background: #1b1b1b;
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 32px 25px;
+            text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-8px);
+            border-color: #FF6B00;
+            box-shadow: 0 12px 35px rgba(255, 107, 0, 0.12);
+        }
+
+        .plan-card h2 {
+            color: #FF6B00;
+            font-size: 24px;
+            margin-bottom: 22px;
+        }
+
+        .price {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .price small {
+            font-size: 14px;
+            color: #aaa;
+            font-weight: normal;
+        }
+
+        .duration {
+            color: #bbb;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .plan-divider {
+            height: 1px;
+            background: #353535;
+            margin-bottom: 22px;
+        }
+
+        .description {
+            color: #bbb;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 28px;
+            flex-grow: 1;
+            overflow-wrap: anywhere;
+        }
+
+        /* Choose Plan Button */
+
+        .choose-btn {
+            display: block;
+            width: 100%;
+            background: #FF6B00;
+            color: #111;
+            border: 2px solid #FF6B00;
+            padding: 13px 20px;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .choose-btn:hover {
+            background: transparent;
+            color: #FF6B00;
+        }
+
+        /* Back Button */
+
+        .back {
+            display: inline-block;
+            margin-top: 45px;
+            color: #FF6B00;
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .back:hover {
+            color: #fff;
+        }
+
+        .back-container {
+            text-align: center;
+        }
+
+        /* Tablet */
+
+        @media (max-width: 900px) {
+            .plans {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px;
+            }
+
+            .page-header {
+                margin-bottom: 40px;
+            }
+
+            .plan-card {
+                padding: 28px 20px;
+            }
+        }
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 15px 35px;
+            }
+
+            .page-header {
+                margin: 25px 0 35px;
+            }
+
+            .page-header h1 {
+                font-size: 29px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+
+            .plans {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                max-width: 420px;
+                margin: auto;
+            }
+
+            .plan-card {
+                padding: 27px 22px;
+            }
+
+            .plan-card h2 {
+                font-size: 22px;
+            }
+
+            .price {
+                font-size: 32px;
+            }
+
+            .description {
+                font-size: 13px;
+            }
+
+            .back {
+                margin-top: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="page-container">
+
+        <header class="page-header">
+            <p class="tagline">Invest in Yourself</p>
+
+            <h1>
+                Choose Your <span>Membership</span>
+            </h1>
+
+            <p class="subtitle">
+                Transform Your Body, Transform Your Life.<br>
+                Choose a plan that fits your fitness goals.
+            </p>
+        </header>
+
+        <section class="plans">
+
+            {% for plan in plans %}
+
+            <article class="plan-card">
+
+                <h2>{{ plan.plan_name }}</h2>
+
+                <div class="price">
+                    ₹{{ "%.2f"|format(plan.price) }}
+                </div>
+
+                <p class="duration">
+                    {{ plan.duration_months }} Month(s)
+                </p>
+
+                <div class="plan-divider"></div>
+
+                <p class="description">
+                    {{ plan.description }}
+                </p>
+
+                <form action="{{ url_for('select_membership', plan_id=plan.id) }}"
+                      method="POST">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit" class="choose-btn">
+                        Choose Plan
+                    </button>
+
+                </form>
+
+            </article>
+
+            {% endfor %}
+
+        </section>
+
+        <div class="back-container">
+            <a href="{{ url_for('dashboard') }}" class="back">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+    </main>
+
+</body>
+</html>

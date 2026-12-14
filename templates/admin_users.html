@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Users | FitMantra Admin</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101010;
+            color: #fff;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .logo {
+            color: #FF6B00;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 11px 17px;
+            background: #252525;
+            color: #fff;
+            text-decoration: none;
+            border: 1px solid #444;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #FF6B00;
+            border-color: #FF6B00;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #FF6B00;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        .table-card {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .table-heading {
+            padding: 22px;
+            border-bottom: 1px solid #333;
+        }
+
+        .table-heading h2 {
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .table-heading p {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 17px 20px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+
+        th {
+            background: #292929;
+            color: #FF8A36;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        td {
+            color: #ddd;
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
+            background: #252525;
+        }
+
+        .user-id {
+            color: #999;
+        }
+
+        .user-name {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .email {
+            color: #ccc;
+        }
+
+        .role {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #382416;
+            color: #FFAA70;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px 15px;
+            color: #aaa;
+        }
+
+        .empty h3 {
+            color: #FF6B00;
+            margin-bottom: 8px;
+        }
+
+        .footer {
+            margin-top: 25px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .header {
+                align-items: flex-start;
+            }
+
+            .table-heading {
+                padding: 17px;
+            }
+
+            th, td {
+                padding: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+
+        <div class="logo">
+            FitMantra Admin
+        </div>
+
+        <a href="{{ url_for('admin_dashboard') }}" class="back-btn">
+            ← Admin Dashboard
+        </a>
+
+    </header>
+
+    <section class="page-heading">
+
+        <h1>Manage Users</h1>
+
+        <p>
+            View and monitor all registered FitMantra users
+            from your administration panel.
+        </p>
+
+    </section>
+
+    <section class="table-card">
+
+        <div class="table-heading">
+            <h2>Registered Users</h2>
+            <p>Customer and administrator account details.</p>
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>Full Name</th>
+                        <th>Email Address</th>
+                        <th>Account Role</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for user in users %}
+
+                    <tr>
+
+                        <td class="user-id">
+                            #{{ user.id }}
+                        </td>
+
+                        <td class="user-name">
+                            {{ user.full_name }}
+                        </td>
+
+                        <td class="email">
+                            {{ user.email }}
+                        </td>
+
+                        <td>
+                            <span class="role">
+                                {{ user.role }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="4">
+                            <div class="empty">
+                                <h3>No Users Found</h3>
+                                There are currently no registered users.
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <div class="footer">
+        <a href="{{ url_for('admin_dashboard') }}" class="back-btn">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

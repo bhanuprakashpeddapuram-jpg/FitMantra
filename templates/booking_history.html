@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking History | FitMantra</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101010;
+            color: #fff;
+            min-height: 100vh;
+            padding: 30px 18px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            color: #FF6B00;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .dashboard-btn {
+            text-decoration: none;
+            background: #252525;
+            color: #fff;
+            padding: 11px 18px;
+            border-radius: 7px;
+            border: 1px solid #444;
+            transition: 0.3s;
+        }
+
+        .dashboard-btn:hover {
+            background: #FF6B00;
+            border-color: #FF6B00;
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #aaa;
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        .flash-message {
+            background: #242424;
+            color: #fff;
+            padding: 14px;
+            margin-bottom: 15px;
+            border-radius: 7px;
+            border-left: 4px solid #FF6B00;
+        }
+
+        .booking-card {
+            background: #1d1d1d;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            border: 1px solid #333;
+            border-left: 4px solid #FF6B00;
+        }
+
+        .booking-card h2 {
+            color: #FF6B00;
+            font-size: 22px;
+            margin-bottom: 18px;
+        }
+
+        .booking-details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .detail {
+            background: #262626;
+            padding: 14px;
+            border-radius: 8px;
+            min-width: 0;
+        }
+
+        .detail-label {
+            display: block;
+            color: #999;
+            font-size: 12px;
+            margin-bottom: 7px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-value {
+            color: #eee;
+            overflow-wrap: anywhere;
+            line-height: 1.5;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #3a2b1e;
+            color: #FFB36B;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .actions {
+            margin-top: 22px;
+            padding-top: 20px;
+            border-top: 1px solid #383838;
+        }
+
+        .actions h3 {
+            font-size: 17px;
+            margin-bottom: 14px;
+        }
+
+        .action-form {
+            margin-bottom: 18px;
+        }
+
+        .action-form label {
+            display: block;
+            color: #ccc;
+            margin: 12px 0 7px;
+            font-size: 14px;
+        }
+
+        input, select {
+            display: block;
+            width: 100%;
+            max-width: 350px;
+            padding: 12px;
+            background: #292929;
+            color: #fff;
+            border: 1px solid #505050;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #FF6B00;
+        }
+
+        button {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 7px;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 14px;
+        }
+
+        .cancel-btn {
+            background: #e53935;
+        }
+
+        .cancel-btn:hover {
+            background: #c62828;
+        }
+
+        .reschedule-btn {
+            background: #FF6B00;
+        }
+
+        .reschedule-btn:hover {
+            background: #e65c00;
+        }
+
+        .empty {
+            text-align: center;
+            background: #1d1d1d;
+            padding: 45px 20px;
+            border-radius: 12px;
+            border: 1px solid #333;
+        }
+
+        .empty h3 {
+            color: #FF6B00;
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+
+        .empty p {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .book-btn {
+            display: inline-block;
+            background: #FF6B00;
+            color: white;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #FF6B00;
+            text-decoration: none;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .header {
+                align-items: flex-start;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .booking-card {
+                padding: 17px;
+            }
+
+            .booking-details {
+                grid-template-columns: 1fr;
+            }
+
+            input, select {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="logo">FitMantra</div>
+
+        <a href="{{ url_for('dashboard') }}" class="dashboard-btn">
+            Dashboard
+        </a>
+    </div>
+
+    <h1>My Booking History</h1>
+
+    <p class="subtitle">
+        Track your trainer appointments, check booking status,
+        cancel bookings, or request a rescheduling.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if bookings %}
+
+        {% for booking in bookings %}
+
+            <div class="booking-card">
+
+                <h2>{{ booking.trainer_name }}</h2>
+
+                <div class="booking-details">
+
+                    <div class="detail">
+                        <span class="detail-label">Specialization</span>
+                        <div class="detail-value">
+                            {{ booking.specialization }}
+                        </div>
+                    </div>
+
+                    <div class="detail">
+                        <span class="detail-label">Booking Date</span>
+                        <div class="detail-value">
+                            {{ booking.booking_date }}
+                        </div>
+                    </div>
+
+                    <div class="detail">
+                        <span class="detail-label">Booking Time</span>
+                        <div class="detail-value">
+                            {{ booking.booking_time }}
+                        </div>
+                    </div>
+
+                    <div class="detail">
+                        <span class="detail-label">Booking Status</span>
+                        <div class="detail-value">
+                            <span class="status">
+                                {{ booking.booking_status }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="detail">
+                        <span class="detail-label">Requirements</span>
+                        <div class="detail-value">
+                            {{ booking.notes or 'None' }}
+                        </div>
+                    </div>
+
+                </div>
+
+                {% if booking.booking_status in ['Pending', 'Approved'] %}
+
+                    <div class="actions">
+
+                        <h3>Manage Your Booking</h3>
+
+                        <form
+                            class="action-form"
+                            method="POST"
+                            action="{{ url_for('cancel_booking', booking_id=booking.id) }}"
+                            onsubmit="return confirm('Are you sure you want to cancel this booking?');"
+                        >
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="{{ csrf_token() }}"
+                            >
+
+                            <button type="submit" class="cancel-btn">
+                                Cancel Booking
+                            </button>
+                        </form>
+
+                        <form
+                            class="action-form"
+                            method="POST"
+                            action="{{ url_for('reschedule_booking', booking_id=booking.id) }}"
+                            onsubmit="return confirm('Submit this rescheduling request?');"
+                        >
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="{{ csrf_token() }}"
+                            >
+
+                            <label for="date-{{ booking.id }}">
+                                New Booking Date
+                            </label>
+
+                            <input
+                                type="date"
+                                id="date-{{ booking.id }}"
+                                name="new_booking_date"
+                                required
+                                min="{{ today }}"
+                            >
+
+                            <label for="time-{{ booking.id }}">
+                                New Booking Time
+                            </label>
+
+                            <select
+                                id="time-{{ booking.id }}"
+                                name="new_booking_time"
+                                required
+                            >
+                                <option value="">Select a new time</option>
+                                <option value="07:00">07:00 AM</option>
+                                <option value="08:00">08:00 AM</option>
+                                <option value="09:00">09:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="13:00">01:00 PM</option>
+                                <option value="14:00">02:00 PM</option>
+                                <option value="15:00">03:00 PM</option>
+                                <option value="16:00">04:00 PM</option>
+                                <option value="17:00">05:00 PM</option>
+                                <option value="18:00">06:00 PM</option>
+                                <option value="19:00">07:00 PM</option>
+                            </select>
+
+                            <button type="submit" class="reschedule-btn">
+                                Request Rescheduling
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No Bookings Found</h3>
+
+            <p>
+                You haven't booked a trainer yet.
+                Start your fitness journey today!
+            </p>
+
+            <a href="{{ url_for('trainers') }}" class="book-btn">
+                Explore Trainers
+            </a>
+        </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}" class="back">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

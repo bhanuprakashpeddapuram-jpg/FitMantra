@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Workout Programs | FitMantra</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101010;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: #191919;
+            border-bottom: 1px solid #303030;
+            padding: 20px;
+        }
+
+        .header-content {
+            max-width: 1150px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #FF6B00;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .dashboard-link {
+            color: #FF6B00;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .dashboard-link:hover {
+            color: #ff914d;
+        }
+
+        /* Main section */
+        .container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 55px 20px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .page-heading .tag {
+            display: inline-block;
+            color: #FF6B00;
+            background: rgba(255, 107, 0, 0.12);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .page-heading h1 {
+            font-size: 36px;
+            margin-bottom: 14px;
+        }
+
+        .page-heading h1 span {
+            color: #FF6B00;
+        }
+
+        .page-heading p {
+            color: #aaa;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* Workout cards */
+        .programs {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 14px;
+            padding: 28px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #FF6B00;
+            box-shadow: 0 12px 30px rgba(255, 107, 0, 0.08);
+        }
+
+        .card-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 107, 0, 0.12);
+            border-radius: 12px;
+            font-size: 25px;
+            margin-bottom: 22px;
+        }
+
+        .card h2 {
+            color: #FF6B00;
+            font-size: 21px;
+            margin-bottom: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .card-description {
+            color: #bbb;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        .card-details {
+            border-top: 1px solid #333;
+            padding-top: 17px;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        .detail-label {
+            color: #999;
+        }
+
+        .detail-value {
+            color: #fff;
+            font-weight: bold;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .level {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: rgba(255, 107, 0, 0.12);
+            color: #FF8C42;
+            font-size: 11px;
+        }
+
+        /* Empty state */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 45px 20px;
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 14px;
+        }
+
+        .empty-state h2 {
+            color: #FF6B00;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid #303030;
+            text-align: center;
+            padding: 22px 15px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .footer span {
+            color: #FF6B00;
+            font-weight: bold;
+        }
+
+        /* Tablet */
+        @media (max-width: 900px) {
+            .programs {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .page-heading h1 {
+                font-size: 31px;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            .header {
+                padding: 17px 20px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .container {
+                padding: 40px 18px;
+            }
+
+            .page-heading {
+                margin-bottom: 30px;
+            }
+
+            .page-heading h1 {
+                font-size: 27px;
+            }
+
+            .page-heading p {
+                font-size: 13px;
+            }
+
+            .programs {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .card {
+                padding: 23px;
+            }
+
+            .card:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">FitMantra</div>
+
+            <a href="{{ url_for('dashboard') }}" class="dashboard-link">
+                ← Dashboard
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <span class="tag">TRAIN SMARTER</span>
+
+            <h1>Our <span>Workout Programs</span></h1>
+
+            <p>
+                Choose a workout program that matches your fitness goals.
+                Build strength, improve endurance and become stronger every day.
+            </p>
+        </section>
+
+        <section class="programs">
+
+            {% for program in programs %}
+
+                <article class="card">
+
+                    <div class="card-icon">🏋️</div>
+
+                    <h2>{{ program.program_name }}</h2>
+
+                    <p class="card-description">
+                        {{ program.description }}
+                    </p>
+
+                    <div class="card-details">
+
+                        <div class="detail">
+                            <span class="detail-label">Duration</span>
+
+                            <span class="detail-value">
+                                {{ program.duration_weeks }} Weeks
+                            </span>
+                        </div>
+
+                        <div class="detail">
+                            <span class="detail-label">Difficulty</span>
+
+                            <span class="detail-value">
+                                <span class="level">
+                                    {{ program.difficulty_level }}
+                                </span>
+                            </span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <h2>No Workout Programs Available</h2>
+
+                    <p>
+                        Workout programs will appear here once they are added.
+                        Please check back later.
+                    </p>
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        © 2026 <span>FitMantra</span>. All Rights Reserved.
+    </footer>
+
+</body>
+</html>

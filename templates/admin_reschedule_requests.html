@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rescheduling Requests | FitMantra Admin</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101010;
+            color: #fff;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .logo {
+            color: #FF6B00;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .back {
+            color: #fff;
+            background: #252525;
+            border: 1px solid #444;
+            border-radius: 7px;
+            padding: 11px 17px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .back:hover {
+            background: #FF6B00;
+            border-color: #FF6B00;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #FF6B00;
+            font-size: 30px;
+            margin-bottom: 9px;
+        }
+
+        .subtitle {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .flash-message {
+            background: #242424;
+            color: #eee;
+            padding: 14px;
+            margin-bottom: 10px;
+            border-radius: 7px;
+            border-left: 4px solid #FF6B00;
+        }
+
+        .table-card {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .table-heading {
+            padding: 20px;
+            border-bottom: 1px solid #333;
+        }
+
+        .table-heading h2 {
+            font-size: 19px;
+            margin-bottom: 6px;
+        }
+
+        .table-heading p {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1050px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 16px 13px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+            white-space: nowrap;
+        }
+
+        th {
+            background: #292929;
+            color: #FF8A36;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            color: #ddd;
+            font-size: 13px;
+        }
+
+        tbody tr:hover {
+            background: #252525;
+        }
+
+        .customer-name,
+        .trainer-name {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .date-value {
+            color: #ddd;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #493719;
+            color: #ffc45c;
+        }
+
+        .approved {
+            background: #173c28;
+            color: #7ee0a1;
+        }
+
+        .rejected {
+            background: #491f1f;
+            color: #ff8585;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 7px;
+        }
+
+        .action-buttons form {
+            margin: 0;
+        }
+
+        button {
+            border: none;
+            padding: 9px 13px;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .approve {
+            background: #168542;
+        }
+
+        .approve:hover {
+            background: #116b34;
+        }
+
+        .reject {
+            background: #d32f2f;
+        }
+
+        .reject:hover {
+            background: #b71c1c;
+        }
+
+        .no-action {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 35px 15px;
+            color: #aaa;
+        }
+
+        .empty-message strong {
+            display: block;
+            color: #FF6B00;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .footer {
+            margin-top: 25px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .header {
+                align-items: flex-start;
+            }
+
+            .table-heading {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <div class="logo">FitMantra Admin</div>
+
+        <a href="{{ url_for('admin_dashboard') }}" class="back">
+            ← Admin Dashboard
+        </a>
+    </header>
+
+    <section class="page-heading">
+        <h1>Rescheduling Requests</h1>
+
+        <p class="subtitle">
+            Review customer requests and manage trainer appointment changes.
+        </p>
+    </section>
+
+    <div class="messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+    </div>
+
+    <section class="table-card">
+
+        <div class="table-heading">
+            <h2>All Rescheduling Requests</h2>
+            <p>Review the original appointment and requested changes.</p>
+        </div>
+
+        <div class="table-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Trainer</th>
+                        <th>Original Date</th>
+                        <th>Original Time</th>
+                        <th>Requested Date</th>
+                        <th>Requested Time</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in requests %}
+
+                    <tr>
+                        <td class="customer-name">
+                            {{ item.customer_name }}
+                        </td>
+
+                        <td class="trainer-name">
+                            {{ item.trainer_name }}
+                        </td>
+
+                        <td class="date-value">
+                            {{ item.original_date }}
+                        </td>
+
+                        <td>
+                            {{ item.original_time }}
+                        </td>
+
+                        <td class="date-value">
+                            {{ item.new_booking_date }}
+                        </td>
+
+                        <td>
+                            {{ item.new_booking_time }}
+                        </td>
+
+                        <td>
+                            <span class="status {{ item.request_status|lower }}">
+                                {{ item.request_status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if item.request_status == 'Pending' %}
+
+                                <div class="action-buttons">
+
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for('admin_update_reschedule', request_id=item.request_id) }}"
+                                        onsubmit="return confirm('Are you sure you want to approve this rescheduling request?');"
+                                    >
+                                        <input
+                                            type="hidden"
+                                            name="action"
+                                            value="Approved"
+                                        >
+
+                                        <input
+                                            type="hidden"
+                                            name="csrf_token"
+                                            value="{{ csrf_token() }}"
+                                        >
+
+                                        <button type="submit" class="approve">
+                                            Approve
+                                        </button>
+                                    </form>
+
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for('admin_update_reschedule', request_id=item.request_id) }}"
+                                        onsubmit="return confirm('Are you sure you want to reject this request?');"
+                                    >
+                                        <input
+                                            type="hidden"
+                                            name="action"
+                                            value="Rejected"
+                                        >
+
+                                        <input
+                                            type="hidden"
+                                            name="csrf_token"
+                                            value="{{ csrf_token() }}"
+                                        >
+
+                                        <button type="submit" class="reject">
+                                            Reject
+                                        </button>
+                                    </form>
+
+                                </div>
+
+                            {% else %}
+
+                                <span class="no-action">
+                                    No action available
+                                </span>
+
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="8">
+                            <div class="empty-message">
+                                <strong>No Rescheduling Requests</strong>
+                                There are currently no requests to review.
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <div class="footer">
+        <a href="{{ url_for('admin_dashboard') }}" class="back">
+            ← Back to Admin Dashboard
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Membership Plans | FitMantra Admin</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101010;
+            color: #fff;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .logo {
+            color: #FF6B00;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .header-actions a {
+            display: inline-block;
+            padding: 11px 17px;
+            border-radius: 7px;
+            text-decoration: none;
+            color: #fff;
+            background: #252525;
+            border: 1px solid #444;
+            transition: 0.3s;
+        }
+
+        .header-actions a:hover {
+            background: #FF6B00;
+            border-color: #FF6B00;
+        }
+
+        .header-actions .add-btn {
+            background: #FF6B00;
+            border-color: #FF6B00;
+            font-weight: bold;
+        }
+
+        .header-actions .add-btn:hover {
+            background: #e65c00;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #FF6B00;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        .table-card {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .table-heading {
+            padding: 22px;
+            border-bottom: 1px solid #333;
+        }
+
+        .table-heading h2 {
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .table-heading p {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 950px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 16px 14px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #292929;
+            color: #FF8A36;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            color: #ddd;
+            font-size: 13px;
+        }
+
+        tbody tr:hover {
+            background: #252525;
+        }
+
+        .plan-name {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .price {
+            color: #FF8A36;
+            font-weight: bold;
+        }
+
+        .description {
+            color: #aaa;
+            max-width: 240px;
+            white-space: normal;
+            line-height: 1.5;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .active {
+            background: #173c28;
+            color: #7ee0a1;
+        }
+
+        .inactive {
+            background: #491f1f;
+            color: #ff8585;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .edit-btn,
+        .deactivate-btn {
+            display: inline-block;
+            padding: 9px 12px;
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .edit-btn {
+            background: #1976d2;
+        }
+
+        .edit-btn:hover {
+            background: #125ca5;
+        }
+
+        .deactivate-btn {
+            background: #d32f2f;
+        }
+
+        .deactivate-btn:hover {
+            background: #b71c1c;
+        }
+
+        .deactivated-text {
+            color: #ff8585;
+            font-size: 12px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px 15px;
+            color: #aaa;
+        }
+
+        .empty h3 {
+            color: #FF6B00;
+            margin-bottom: 8px;
+        }
+
+        .footer {
+            margin-top: 25px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .table-heading {
+                padding: 17px;
+            }
+
+            th, td {
+                padding: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+
+        <div class="logo">
+            FitMantra Admin
+        </div>
+
+        <div class="header-actions">
+
+            <a href="{{ url_for('admin_dashboard') }}">
+                ← Dashboard
+            </a>
+
+            <a href="{{ url_for('add_membership_plan') }}"
+               class="add-btn">
+                + Add New Plan
+            </a>
+
+        </div>
+
+    </header>
+
+    <section class="page-heading">
+
+        <h1>Manage Membership Plans</h1>
+
+        <p>
+            Create, update and manage the membership
+            plans available on your FitMantra platform.
+        </p>
+
+    </section>
+
+    <section class="table-card">
+
+        <div class="table-heading">
+            <h2>All Membership Plans</h2>
+            <p>View plan details, pricing and availability.</p>
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Plan ID</th>
+                        <th>Plan Name</th>
+                        <th>Duration</th>
+                        <th>Price</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for plan in plans %}
+
+                    <tr>
+
+                        <td>#{{ plan.id }}</td>
+
+                        <td class="plan-name">
+                            {{ plan.plan_name }}
+                        </td>
+
+                        <td>
+                            {{ plan.duration_months }} Months
+                        </td>
+
+                        <td class="price">
+                            ₹{{ plan.price }}
+                        </td>
+
+                        <td class="description">
+                            {{ plan.description or 'No description' }}
+                        </td>
+
+                        <td>
+                            {% if plan.is_active %}
+                                <span class="status active">
+                                    Active
+                                </span>
+                            {% else %}
+                                <span class="status inactive">
+                                    Inactive
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+
+                            <div class="actions">
+
+                                <a
+                                    href="{{ url_for('edit_membership_plan', plan_id=plan.id) }}"
+                                    class="edit-btn"
+                                >
+                                    Edit
+                                </a>
+
+                                {% if plan.is_active %}
+
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for('deactivate_membership_plan', plan_id=plan.id) }}"
+                                        onsubmit="return confirm('Are you sure you want to deactivate this membership plan?');"
+                                    >
+
+                                        <input
+                                            type="hidden"
+                                            name="csrf_token"
+                                            value="{{ csrf_token() }}"
+                                        >
+
+                                        <button
+                                            type="submit"
+                                            class="deactivate-btn"
+                                        >
+                                            Deactivate
+                                        </button>
+
+                                    </form>
+
+                                {% else %}
+
+                                    <span class="deactivated-text">
+                                        Deactivated
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="7">
+                            <div class="empty">
+                                <h3>No Membership Plans Found</h3>
+                                Add your first membership plan to get started.
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <div class="footer">
+
+        <a href="{{ url_for('admin_dashboard') }}"
+           class="header-actions back-btn">
+            ← Back to Admin Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

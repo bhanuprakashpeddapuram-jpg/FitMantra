@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Trainers | FitMantra</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101010;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: #191919;
+            border-bottom: 1px solid #303030;
+            padding: 20px;
+        }
+
+        .header-content {
+            max-width: 1150px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #FF6B00;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .dashboard-link {
+            color: #FF6B00;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .dashboard-link:hover {
+            color: #ff914d;
+        }
+
+        /* Main section */
+        .container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 55px 20px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(255, 107, 0, 0.12);
+            color: #FF6B00;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .page-heading h1 {
+            font-size: 36px;
+            margin-bottom: 14px;
+        }
+
+        .page-heading h1 span {
+            color: #FF6B00;
+        }
+
+        .page-heading p {
+            color: #aaa;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* Trainer cards */
+        .trainers {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 14px;
+            padding: 28px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #FF6B00;
+            box-shadow: 0 12px 30px rgba(255, 107, 0, 0.08);
+        }
+
+        .trainer-avatar {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 107, 0, 0.12);
+            border: 2px solid #FF6B00;
+            border-radius: 50%;
+            color: #FF6B00;
+            font-size: 34px;
+            font-weight: bold;
+        }
+
+        .card h2 {
+            color: #FF6B00;
+            font-size: 21px;
+            margin-bottom: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .specialization {
+            display: inline-block;
+            background: rgba(255, 107, 0, 0.12);
+            color: #ff914d;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        .card-description {
+            color: #bbb;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .trainer-details {
+            border-top: 1px solid #333;
+            padding-top: 18px;
+            text-align: left;
+        }
+
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+            font-size: 13px;
+        }
+
+        .detail-label {
+            color: #999;
+            flex-shrink: 0;
+        }
+
+        .detail-value {
+            color: #eee;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-value a {
+            color: #FF8C42;
+            text-decoration: none;
+        }
+
+        .detail-value a:hover {
+            text-decoration: underline;
+        }
+
+        /* Empty state */
+        .empty-state {
+            grid-column: 1 / -1;
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 14px;
+            padding: 45px 20px;
+            text-align: center;
+        }
+
+        .empty-state h2 {
+            color: #FF6B00;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid #303030;
+            text-align: center;
+            padding: 22px 15px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .footer span {
+            color: #FF6B00;
+            font-weight: bold;
+        }
+
+        /* Tablet */
+        @media (max-width: 900px) {
+            .trainers {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .page-heading h1 {
+                font-size: 31px;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            .header {
+                padding: 17px 20px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .container {
+                padding: 40px 18px;
+            }
+
+            .page-heading {
+                margin-bottom: 30px;
+            }
+
+            .page-heading h1 {
+                font-size: 27px;
+            }
+
+            .page-heading p {
+                font-size: 13px;
+            }
+
+            .trainers {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .card {
+                padding: 24px;
+            }
+
+            .card:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">FitMantra</div>
+
+            <a href="{{ url_for('dashboard') }}" class="dashboard-link">
+                ← Dashboard
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <span class="tag">EXPERT FITNESS COACHING</span>
+
+            <h1>Meet Our <span>Trainers</span></h1>
+
+            <p>
+                Learn from experienced fitness professionals.
+                Get guidance and support to achieve your fitness goals.
+            </p>
+        </section>
+
+        <section class="trainers">
+
+            {% for trainer in trainers %}
+
+                <article class="card">
+
+                    <div class="trainer-avatar">
+                        {{ trainer.trainer_name[0]|upper }}
+                    </div>
+
+                    <h2>{{ trainer.trainer_name }}</h2>
+
+                    <span class="specialization">
+                        {{ trainer.specialization }}
+                    </span>
+
+                    <p class="card-description">
+                        {{ trainer.description or "Dedicated to helping members achieve their fitness goals." }}
+                    </p>
+
+                    <div class="trainer-details">
+
+                        <div class="detail">
+                            <span class="detail-label">Experience</span>
+
+                            <span class="detail-value">
+                                {{ trainer.experience_years }} Years
+                            </span>
+                        </div>
+
+                        <div class="detail">
+                            <span class="detail-label">Email</span>
+
+                            <span class="detail-value">
+                                <a href="mailto:{{ trainer.email }}">
+                                    {{ trainer.email }}
+                                </a>
+                            </span>
+                        </div>
+
+                        <div class="detail">
+                            <span class="detail-label">Phone</span>
+
+                            <span class="detail-value">
+                                <a href="tel:{{ trainer.phone }}">
+                                    {{ trainer.phone }}
+                                </a>
+                            </span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <h2>No Trainers Available</h2>
+
+                    <p>
+                        Our trainers will appear here once they are added.
+                        Please check back later.
+                    </p>
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        © 2026 <span>FitMantra</span>. All Rights Reserved.
+    </footer>
+
+</body>
+</html>

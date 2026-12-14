@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment History | FitMantra</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="payment-history-container">
+
+    <h1>MY PAYMENT HISTORY</h1>
+
+    {% if payments %}
+
+        {% for payment in payments %}
+
+        <div class="payment-card">
+            
+
+            <h3>{{ payment.plan_name }} Membership</h3>
+            
+
+            <p><strong>Amount:</strong> ₹{{ payment.amount }}</p>
+            <p><strong>End Date:</strong> {{ payment.end_date }}</p>
+            {% if payment.payment_status == 'Paid' %}
+                <a href="{{ url_for('payment_receipt', payment_id=payment.id) }}"
+                   class="receipt-btn">
+                    Download Receipt
+                </a>
+            {% endif %}
+
+            <p>
+                <strong>Status:</strong>
+                <span class="payment-status
+                    {% if payment.payment_status == 'Paid' %}
+                        status-paid
+                    {% elif payment.payment_status == 'Pending' %}
+                        status-pending
+                    {% elif payment.payment_status == 'Failed' %}
+                        status-failed
+                    {% elif payment.payment_status == 'Refunded' %}
+                        status-refunded
+                    {% else %}
+                        status-created
+                    {% endif %}">
+                    {{ payment.payment_status }}
+                </span>
+            </p>
+
+            <p>
+                <strong>Payment ID:</strong>
+                {{ payment.razorpay_payment_id or 'N/A' }}
+            </p>
+
+            <p>
+                <strong>Payment Method:</strong>
+                {{ payment.payment_method or 'N/A' }}
+            </p>
+
+            <p><strong>Date:</strong> {{ payment.created_at }}</p>
+
+            <p><strong>Start Date:</strong> {{ payment.start_date }}</p>
+
+            <p><strong>End Date:</strong> {{ payment.end_date }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No payment records found.</p>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitMantra Payment Receipt</title>
+    <style>
+        body {
+            background: #101010;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .receipt {
+            max-width: 600px;
+            margin: auto;
+            background: #202020;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1, h2 {
+            color: #FF6B00;
+            text-align: center;
+        }
+
+        .receipt p {
+            padding: 10px 0;
+            border-bottom: 1px solid #444;
+        }
+
+        button {
+            background: #FF6B00;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            .receipt {
+                background: white;
+                color: black;
+            }
+
+            button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="receipt">
+
+    <h1>FitMantra</h1>
+    <h2>Payment Receipt</h2>
+
+    <p><strong>Customer:</strong> {{ payment.full_name }}</p>
+    <p><strong>Email:</strong> {{ payment.email }}</p>
+    <p><strong>Plan:</strong> {{ payment.plan_name }}</p>
+    <p><strong>Amount:</strong> ₹{{ payment.amount }}</p>
+    <p><strong>Payment ID:</strong> {{ payment.razorpay_payment_id }}</p>
+    <p><strong>Order ID:</strong> {{ payment.razorpay_order_id }}</p>
+    <p><strong>Payment Date:</strong> {{ payment.created_at }}</p>
+    <p><strong>Payment Status:</strong> {{ payment.payment_status }}</p>
+    <p><strong>Membership Start:</strong> {{ payment.start_date }}</p>
+    <p><strong>Membership End:</strong> {{ payment.end_date }}</p>
+
+    <button onclick="window.print()">Download / Print Receipt</button>
+
+</div>
+
+</body>
+</html>

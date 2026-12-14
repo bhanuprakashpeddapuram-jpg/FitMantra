@@ -1,0 +1,1035 @@
+
+/* =========================================
+   FITMANTRA - PREMIUM FITNESS WEBSITE
+   ========================================= */
+
+/* 1. GLOBAL SETTINGS */
+
+:root {
+    --primary: #FF6B00;
+    --primary-hover: #ff8126;
+    --background: #0b0b0b;
+    --surface: #151515;
+    --card: #1c1c1c;
+    --text: #ffffff;
+    --muted: #aaaaaa;
+    --border: #303030;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+::selection {
+    background: var(--primary);
+    color: white;
+}
+
+/* 2. NAVIGATION */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(11, 11, 11, 0.96);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    backdrop-filter: blur(15px);
+}
+
+.navbar {
+    min-height: 82px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 12px 7%;
+}
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary);
+    font-size: 27px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.navbar .logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #dddddd;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.join-btn,
+.primary-btn,
+.about-btn {
+    display: inline-block;
+    background: var(--primary);
+    color: #111111;
+    padding: 13px 25px;
+    border-radius: 6px;
+    font-weight: 800;
+    transition: 0.3s ease;
+}
+
+.join-btn:hover,
+.primary-btn:hover,
+.about-btn:hover {
+    background: white;
+    color: #111;
+    transform: translateY(-3px);
+}
+
+/* 3. HERO SECTION */
+
+.hero {
+    min-height: 680px;
+    display: flex;
+    align-items: center;
+    padding: 100px 8%;
+    position: relative;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,0.94) 0%,
+            rgba(0,0,0,0.75) 55%,
+            rgba(0,0,0,0.35) 100%
+        ),
+        url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48")
+        center/cover no-repeat;
+}
+
+.hero-content {
+    max-width: 760px;
+    animation: fadeUp 0.9s ease;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5.5vw, 68px);
+    line-height: 1.12;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    max-width: 580px;
+    color: #d0d0d0;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 15px 30px;
+    border-radius: 6px;
+    font-weight: 800;
+}
+
+.secondary-btn {
+    display: inline-block;
+    border: 1px solid var(--primary);
+    color: white;
+}
+
+.secondary-btn:hover {
+    background: var(--primary);
+    color: #111;
+    transform: translateY(-3px);
+}
+
+/* 4. ABOUT SECTION */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+    padding: 110px 8%;
+    background: var(--surface);
+}
+
+.about-image {
+    position: relative;
+}
+
+.about-image img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.about-content h2 {
+    font-size: 36px;
+    font-weight: 900;
+    margin-bottom: 18px;
+}
+
+.about-content h2 span,
+.services-heading h2 span {
+    color: var(--primary);
+}
+
+.about-content h3 {
+    font-size: 23px;
+    color: var(--primary);
+    margin-bottom: 18px;
+}
+
+.about-content p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 22px;
+}
+
+.about-content ul {
+    list-style: none;
+    margin-bottom: 28px;
+}
+
+.about-content li {
+    color: #eeeeee;
+    margin-bottom: 13px;
+}
+
+.about-content li::before {
+    content: "✓";
+    color: var(--primary);
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+.about-btn {
+    margin-top: 5px;
+}
+
+/* 5. SERVICES SECTION */
+
+.services {
+    padding: 110px 8%;
+    background: var(--background);
+}
+
+.services-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 55px;
+}
+
+.services-heading h2 {
+    font-size: 38px;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.services-heading p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.service-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.service-card {
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px;
+    transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-9px);
+    border-color: var(--primary);
+}
+
+.service-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 22px;
+    transition: transform 0.4s ease;
+}
+
+.service-card:hover img {
+    transform: scale(1.025);
+}
+
+.service-card h3 {
+    color: white;
+    font-size: 21px;
+    margin: 0 5px 12px;
+}
+
+.service-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 5px 20px;
+}
+
+.service-card a {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 800;
+    margin: 0 5px 12px;
+}
+
+.service-card a:hover {
+    color: white;
+}
+
+/* 6. FOOTER */
+
+.footer {
+    background: #111111;
+    border-top: 1px solid var(--border);
+    padding: 65px 8% 22px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 35px;
+    padding-bottom: 45px;
+}
+
+.footer-box h2 {
+    color: var(--primary);
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.footer-box h3 {
+    color: white;
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.footer-box p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.footer-box ul {
+    list-style: none;
+}
+
+.footer-box li {
+    margin-bottom: 12px;
+}
+
+.footer-box a {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.footer-box a:hover {
+    color: var(--primary);
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
+}
+
+.copyright p {
+    color: #777777;
+    font-size: 13px;
+}
+
+/* 7. PAYMENT HISTORY */
+
+.payment-history-container {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 25px;
+    color: white;
+}
+
+.payment-history-container h1 {
+    color: var(--primary);
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.payment-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+    transition: 0.3s ease;
+}
+
+.payment-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+}
+
+.payment-card h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.payment-card p {
+    color: #dddddd;
+    margin: 10px 0;
+}
+
+.payment-status {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.status-paid {
+    background: #164b2b;
+    color: #70e69a;
+}
+
+.status-pending {
+    background: #594516;
+    color: #ffd76a;
+}
+
+.status-failed {
+    background: #591c1c;
+    color: #ff7777;
+}
+
+.status-refunded {
+    background: #193c59;
+    color: #80caff;
+}
+
+.status-created {
+    background: #444444;
+    color: #dddddd;
+}
+
+.receipt-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 11px 20px;
+    background: var(--primary);
+    color: #111;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.receipt-btn:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+/* 8. ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 9. TABLET RESPONSIVENESS */
+
+@media (max-width: 1050px) {
+    .navbar {
+        padding: 15px 4%;
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .about,
+    .services {
+        padding: 80px 5%;
+    }
+
+    .service-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* 10. MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 14px;
+        padding: 15px 5%;
+    }
+
+    .navbar .logo {
+        font-size: 24px;
+    }
+
+    .join-btn {
+        padding: 10px 20px;
+    }
+
+    .hero {
+        min-height: 560px;
+        padding: 75px 6%;
+        background-position: center;
+    }
+
+    .hero h1 {
+        font-size: clamp(34px, 9vw, 48px);
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .hero-buttons {
+        gap: 12px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        padding: 13px 20px;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 65px 6%;
+    }
+
+    .about-image img {
+        height: 300px;
+    }
+
+    .about-content h2 {
+        font-size: 29px;
+    }
+
+    .services {
+        padding: 65px 6%;
+    }
+
+    .services-heading h2 {
+        font-size: 30px;
+    }
+
+    .service-container {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card img {
+        height: 220px;
+    }
+
+    .footer {
+        padding: 50px 6% 20px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .payment-history-container {
+        padding: 18px;
+        margin: 30px auto;
+    }
+}
+
+/* 11. SMALL MOBILE DEVICES */
+
+@media (max-width: 400px) {
+    .nav-links {
+        gap: 10px 13px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .about-image img {
+        height: 250px;
+    }
+}
+
+/* 12. ACCESSIBILITY */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =================================
+   RESPONSIVE HAMBURGER NAVIGATION
+================================= */
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    padding: 8px;
+    background: transparent;
+    border: 1px solid #444;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: #FF6B00;
+    border-radius: 3px;
+    transition: 0.3s ease;
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+@media (max-width: 768px) {
+
+    .navbar {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        position: relative;
+    }
+    /* HAMBURGER NAVIGATION */
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    padding: 8px;
+    background: transparent;
+    border: 1px solid #444;
+    border-radius: 6px;
+    cursor: pointer;
+    position: relative;
+    z-index: 1002;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background: #FF6B00;
+    border-radius: 3px;
+    transition: 0.3s;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+        order: 3;
+        background: #171717;
+        border: 1px solid #303030;
+        border-radius: 8px;
+        padding: 10px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .navbar > .join-btn {
+        display: none;
+    }
+}
+}
+
+
+/* MOBILE HERO SECTION */
+
+@media (max-width: 768px) {
+    .hero {
+        min-height: 600px;
+        padding: 80px 20px;
+        background-position: center;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .hero h1 {
+        font-size: clamp(32px, 8vw, 42px);
+        line-height: 1.15;
+        letter-spacing: -1px;
+        margin-bottom: 20px;
+    }
+
+    .hero p {
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 25px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        text-align: center;
+        padding: 13px 22px;
+        width: fit-content;
+    }
+
+/* MOBILE ABOUT SECTION */
+
+@media (max-width: 768px) {
+    .about {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 65px 20px;
+    }
+
+    .about-image img {
+        height: 280px;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .about-content h2 {
+        font-size: 28px;
+        margin-bottom: 15px;
+    }
+
+    .about-content h3 {
+        font-size: 20px;
+        margin-bottom: 14px;
+    }
+
+    .about-content p {
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 18px;
+    }
+
+    .about-content li {
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 12px;
+    }
+
+    .about-btn {
+        display: inline-block;
+        margin-top: 5px;
+    }
+}
+
+}
+
+/* =========================================
+   COMPLETE MOBILE RESPONSIVE DESIGN
+   SERVICES + FOOTER + PAYMENT HISTORY
+========================================= */
+
+@media (max-width: 768px) {
+
+    /* SERVICES SECTION */
+
+    .services {
+        padding: 65px 20px;
+    }
+
+    .services-heading {
+        margin-bottom: 35px;
+    }
+
+    .services-heading h2 {
+        font-size: 29px;
+        line-height: 1.3;
+    }
+
+    .services-heading p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .service-container {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .service-card {
+        padding: 13px;
+    }
+
+    .service-card img {
+        height: 220px;
+        margin-bottom: 17px;
+    }
+
+    .service-card h3 {
+        font-size: 19px;
+    }
+
+    .service-card p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .service-card:hover {
+        transform: none;
+    }
+
+    .service-card:hover img {
+        transform: none;
+    }
+
+
+    /* FOOTER SECTION */
+
+    .footer {
+        padding: 45px 20px 20px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-bottom: 30px;
+    }
+
+    .footer-box h2 {
+        font-size: 25px;
+    }
+
+    .footer-box h3 {
+        font-size: 16px;
+        margin-bottom: 12px;
+    }
+
+    .footer-box p,
+    .footer-box a {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .footer-box li {
+        margin-bottom: 9px;
+    }
+
+    .copyright {
+        padding-top: 18px;
+    }
+
+    .copyright p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+
+    /* PAYMENT HISTORY */
+
+    .payment-history-container {
+        width: 100%;
+        margin: 35px auto;
+        padding: 15px;
+    }
+
+    .payment-history-container h1 {
+        font-size: 25px;
+        margin-bottom: 20px;
+    }
+
+    .payment-card {
+        padding: 18px;
+        margin-bottom: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .payment-card h3 {
+        font-size: 18px;
+    }
+
+    .payment-card p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .receipt-btn {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+
+    .payment-status {
+        font-size: 12px;
+        padding: 5px 11px;
+    }
+}
+
+
+/* SMALL MOBILE SCREENS */
+
+@media (max-width: 480px) {
+
+    .service-card img {
+        height: 190px;
+    }
+
+    .services-heading h2 {
+        font-size: 26px;
+    }
+
+    .footer-container {
+        gap: 24px;
+    }
+
+    .payment-history-container h1 {
+        font-size: 22px;
+    }
+}

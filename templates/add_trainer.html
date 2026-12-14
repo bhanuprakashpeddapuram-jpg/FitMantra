@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Trainer | FitMantra</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101010;
+            color: #f5f5f5;
+            min-height: 100vh;
+            padding: 35px 18px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: #1a1a1a;
+            border: 1px solid #303030;
+            border-radius: 14px;
+            padding: 30px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-size: 27px;
+            margin-bottom: 9px;
+        }
+
+        .heading h1 span {
+            color: #FF6B00;
+        }
+
+        .heading p {
+            color: #999;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #eee;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            background: #252525;
+            border: 1px solid #414141;
+            border-radius: 7px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #FF6B00;
+            box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.12);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #777;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+            line-height: 1.5;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        button, .cancel-btn {
+            padding: 12px 19px;
+            border: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button {
+            background: #FF6B00;
+            color: white;
+            flex: 1;
+        }
+
+        button:hover {
+            background: #e65f00;
+        }
+
+        .cancel-btn {
+            background: #333;
+            color: white;
+            text-align: center;
+            border: 1px solid #444;
+        }
+
+        .cancel-btn:hover {
+            background: #444;
+        }
+
+        .required-note {
+            color: #999;
+            font-size: 12px;
+            margin-top: 18px;
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 18px 12px;
+            }
+
+            .container {
+                padding: 22px 17px;
+            }
+
+            .heading h1 {
+                font-size: 23px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            button, .cancel-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Add New <span>Trainer</span></h1>
+        <p>
+            Enter the trainer's professional details to add them
+            to the FitMantra trainer directory.
+        </p>
+    </div>
+
+    <form method="POST">
+
+        <div class="form-group">
+            <label for="trainer_name">Trainer Name *</label>
+            <input
+                type="text"
+                id="trainer_name"
+                name="trainer_name"
+                placeholder="Enter trainer's full name"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="specialization">Specialization *</label>
+            <input
+                type="text"
+                id="specialization"
+                name="specialization"
+                placeholder="Example: Weight Training, Yoga, Cardio"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="experience_years">Experience (Years) *</label>
+            <input
+                type="number"
+                id="experience_years"
+                name="experience_years"
+                min="0"
+                placeholder="Enter years of experience"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="trainer@example.com"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="Enter phone number"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="description">Trainer Description</label>
+            <textarea
+                id="description"
+                name="description"
+                placeholder="Write a short professional introduction about the trainer..."
+            ></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit">+ Add Trainer</button>
+
+            <a href="{{ url_for('admin_trainers') }}" class="cancel-btn">
+                Cancel
+            </a>
+        </div>
+
+        <p class="required-note">* Required fields</p>
+
+    </form>
+
+</div>
+
+</body>
+</html>

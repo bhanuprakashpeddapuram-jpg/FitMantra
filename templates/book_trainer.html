@@ -1,0 +1,605 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book a Trainer | FitMantra</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101010;
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: #191919;
+            border-bottom: 1px solid #303030;
+            padding: 20px;
+        }
+
+        .header-content {
+            max-width: 1150px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #FF6B00;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .dashboard-link {
+            color: #FF6B00;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .dashboard-link:hover {
+            color: #ff914d;
+        }
+
+        /* Main layout */
+        .page-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 55px 20px;
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        /* Information section */
+        .booking-info {
+            padding: 20px 5px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(255, 107, 0, 0.12);
+            color: #FF6B00;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .booking-info h1 {
+            font-size: 38px;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .booking-info h1 span {
+            color: #FF6B00;
+        }
+
+        .booking-info > p {
+            color: #aaa;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        .benefit {
+            display: flex;
+            gap: 13px;
+            align-items: flex-start;
+            margin-bottom: 22px;
+        }
+
+        .benefit-icon {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 107, 0, 0.12);
+            border-radius: 9px;
+            font-size: 18px;
+        }
+
+        .benefit h3 {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .benefit p {
+            color: #999;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Booking form */
+        .booking-card {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .booking-card h2 {
+            color: #FF6B00;
+            font-size: 24px;
+            margin-bottom: 9px;
+        }
+
+        .form-description {
+            color: #999;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #eee;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px;
+            background: #292929;
+            color: white;
+            border: 1px solid #444;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #FF6B00;
+        }
+
+        input[type="date"] {
+            color-scheme: dark;
+        }
+
+        select:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 105px;
+            line-height: 1.6;
+        }
+
+        .info {
+            color: #888;
+            font-size: 12px;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        #slot_message {
+            color: #ff9a50;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 15px;
+            background: rgba(255, 107, 0, 0.1);
+            border: 1px solid rgba(255, 107, 0, 0.35);
+            border-radius: 7px;
+            color: #ff9a50;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .book-btn {
+            width: 100%;
+            margin-top: 8px;
+            padding: 15px;
+            background: #FF6B00;
+            color: #111;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .book-btn:hover {
+            background: #e65f00;
+            transform: translateY(-2px);
+        }
+
+        .book-btn:disabled {
+            background: #777;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .empty {
+            color: #ff7777;
+            text-align: center;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 22px;
+            color: #FF6B00;
+            text-align: center;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid #303030;
+            text-align: center;
+            padding: 22px 15px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .footer span {
+            color: #FF6B00;
+            font-weight: bold;
+        }
+
+        /* Tablet */
+        @media (max-width: 850px) {
+            .page-container {
+                grid-template-columns: 1fr;
+                max-width: 650px;
+                gap: 20px;
+                padding-top: 35px;
+            }
+
+            .booking-info {
+                padding: 5px;
+            }
+
+            .booking-info h1 {
+                font-size: 32px;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 480px) {
+            .header {
+                padding: 17px 20px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .page-container {
+                padding: 30px 15px;
+            }
+
+            .booking-info h1 {
+                font-size: 28px;
+            }
+
+            .booking-info > p {
+                font-size: 14px;
+            }
+
+            .booking-card {
+                padding: 23px 18px;
+            }
+
+            .booking-card h2 {
+                font-size: 21px;
+            }
+
+            input,
+            select,
+            textarea {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">FitMantra</div>
+
+            <a href="{{ url_for('dashboard') }}" class="dashboard-link">
+                ← Dashboard
+            </a>
+        </div>
+    </header>
+
+    <main class="page-container">
+
+        <section class="booking-info">
+
+            <span class="tag">PERSONAL FITNESS COACHING</span>
+
+            <h1>Train Better.<br>
+                Get <span>Stronger.</span>
+            </h1>
+
+            <p>
+                Work with an experienced fitness trainer who understands
+                your goals. Schedule a personal training session and take
+                the next step in your fitness journey.
+            </p>
+
+            <div class="benefit">
+                <div class="benefit-icon">🏋️</div>
+
+                <div>
+                    <h3>Personalized Training</h3>
+                    <p>Training guidance based on your fitness goals.</p>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">📅</div>
+
+                <div>
+                    <h3>Flexible Scheduling</h3>
+                    <p>Choose an available date and time for your session.</p>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">🎯</div>
+
+                <div>
+                    <h3>Goal-Oriented Coaching</h3>
+                    <p>Stay focused and make progress with expert guidance.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="booking-card">
+
+            <h2>Book Your Trainer</h2>
+
+            <p class="form-description">
+                Complete the details below to request your training session.
+            </p>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <p class="message">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            {% if trainers %}
+
+            <form action="{{ url_for('book_trainer') }}"
+                  method="POST"
+                  onsubmit="return validateBooking()">
+
+                <input type="hidden" name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <div class="form-group">
+                    <label for="trainer_id">Select Trainer</label>
+
+                    <select name="trainer_id" id="trainer_id" required>
+                        <option value="">Choose a trainer</option>
+
+                        {% for trainer in trainers %}
+                        <option value="{{ trainer.id }}">
+                            {{ trainer.trainer_name }} - {{ trainer.specialization }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="booking_date">Booking Date</label>
+
+                    <input
+                        type="date"
+                        name="booking_date"
+                        id="booking_date"
+                        required
+                    >
+
+                    <p class="info">
+                        Please select today or a future date.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label for="booking_time">Booking Time</label>
+
+                    <select name="booking_time"
+                            id="booking_time"
+                            required
+                            disabled>
+                        <option value="">
+                            Select trainer and date first
+                        </option>
+                    </select>
+
+                    <p class="info" id="slot_message">
+                        Available time slots will appear here.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Additional Requirements</label>
+
+                    <textarea
+                        name="notes"
+                        id="notes"
+                        rows="4"
+                        maxlength="500"
+                        placeholder="Enter your fitness goals or requirements">
+                    </textarea>
+
+                    <p class="info">
+                        Maximum 500 characters.
+                    </p>
+                </div>
+
+                <button type="submit" class="book-btn">
+                    Book Trainer
+                </button>
+
+            </form>
+
+            {% else %}
+
+                <p class="empty">
+                    No trainers are currently available.
+                    Please check back later.
+                </p>
+
+            {% endif %}
+
+            <a href="{{ url_for('dashboard') }}" class="back-link">
+                ← Back to Dashboard
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        © 2026 <span>FitMantra</span>. All Rights Reserved.
+    </footer>
+
+<script>
+const dateInput = document.getElementById("booking_date");
+const trainerInput = document.getElementById("trainer_id");
+const timeInput = document.getElementById("booking_time");
+const slotMessage = document.getElementById("slot_message");
+
+if (dateInput && trainerInput && timeInput && slotMessage) {
+
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    dateInput.min = `${year}-${month}-${day}`;
+
+    async function loadAvailableSlots() {
+        const trainerId = trainerInput.value;
+        const bookingDate = dateInput.value;
+
+        timeInput.innerHTML =
+            '<option value="">Select an available time</option>';
+
+        timeInput.disabled = true;
+
+        if (!trainerId || !bookingDate) {
+            slotMessage.textContent =
+                "Select a trainer and date first.";
+            return;
+        }
+
+        if (bookingDate < dateInput.min) {
+            slotMessage.textContent =
+                "Please select today or a future date.";
+            return;
+        }
+
+        slotMessage.textContent = "Checking available slots...";
+
+        try {
+            const params = new URLSearchParams({
+                trainer_id: trainerId,
+                booking_date: bookingDate
+            });
+
+            const response = await fetch(
+                `/available-trainer-slots?${params.toString()}`
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                slotMessage.textContent =
+                    data.message || "Unable to load available slots.";
+                return;
+            }
+
+            if (!data.slots || data.slots.length === 0) {
+                slotMessage.textContent =
+                    data.message || "No available slots.";
+                return;
+            }
+
+            data.slots.forEach(slot => {
+                const option = document.createElement("option");
+                option.value = slot;
+
+                const [hours, minutes] = slot.split(":");
+                const hour = Number(hours);
+                const period = hour >= 12 ? "PM" : "AM";
+                const displayHour = hour % 12 || 12;
+
+                option.textContent =
+                    `${String(displayHour).padStart(2, "0")}:${minutes} ${period}`;
+
+                timeInput.appendChild(option);
+            });
+
+            timeInput.disabled = false;
+
+            slotMessage.textContent =
+                `${data.slots.length} available time slot(s).`;
+
+        } catch (error) {
+            console.error("Slot loading error:", error);
+
+            slotMessage.textContent =
+                "Unable to check availability. Please try again.";
+        }
+    }
+
+    trainerInput.addEventListener("change", loadAvailableSlots);
+    dateInput.addEventListener("change", loadAvailableSlots);
+}
+</script>
+
+</body>
+</html>

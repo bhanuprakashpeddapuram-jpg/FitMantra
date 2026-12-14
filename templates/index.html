@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FitMantra - Fitness Club</title>
+
+    <!-- Connecting CSS file -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    
+<header>
+
+<nav class="navbar">
+
+    <!-- Logo -->
+    <a href="#home" class="logo">
+        <img src="{{ url_for('static', filename='images/logo.png') }}"
+             alt="FitMantra Logo">
+        <span>FitMantra</span>
+    </a>
+
+    <!-- Hamburger Button -->
+    <button class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="nav-links">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Navigation Links -->
+    <ul class="nav-links" id="nav-links">
+
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+
+        {% if session.get('user_id') %}
+            <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('memberships') }}">Memberships</a></li>
+            <li><a href="{{ url_for('payment_history') }}">Payment History</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        {% else %}
+            <li><a href="{{ url_for('login') }}">Login</a></li>
+            <li><a href="{{ url_for('register') }}">Register</a></li>
+        {% endif %}
+
+    </ul>
+
+    <!-- Join Button -->
+    {% if session.get('user_id') %}
+        <a href="{{ url_for('memberships') }}" class="join-btn">
+            Join Now
+        </a>
+    {% else %}
+        <a href="{{ url_for('login') }}" class="join-btn">
+            Join Now
+        </a>
+    {% endif %}
+
+</nav>
+
+    
+</header>
+
+
+<!-- Hero Section -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>
+            BUILD YOUR BODY<br>
+            <span>TRANSFORM YOUR LIFE</span>
+        </h1>
+
+        <p>
+            Push your limits, build your strength
+            and achieve your fitness goals with FitMantra.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#contact" class="primary-btn">
+                Join Now
+            </a>
+
+            <a href="#services" class="secondary-btn">
+                Explore Services
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- About Section -->
+
+<section class="about" id="about">
+
+    <div class="about-image">
+
+        <img
+            src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b"
+            alt="Person working out in a gym"
+        >
+
+    </div>
+
+    <div class="about-content">
+
+        <h2>ABOUT <span>FITMANTRA</span></h2>
+
+        <h3>Your Fitness Journey Starts Here</h3>
+
+        <p>
+            At FitMantra, we believe fitness is more than
+            just exercise. It is a lifestyle.
+
+            Our goal is to help you become stronger,
+            healthier and more confident through
+            professional training and modern facilities.
+        </p>
+
+        <ul>
+            <li>Professional Trainers</li>
+            <li>Modern Gym Equipment</li>
+            <li>Personalized Workout Plans</li>
+        </ul>
+
+        <a href="#services" class="about-btn">
+            Discover More
+        </a>
+
+    </div>
+
+</section>
+
+<!-- Services Section -->
+
+<section class="services" id="services">
+
+    <div class="services-heading">
+
+        <h2>OUR <span>SERVICES</span></h2>
+
+        <p>
+            Everything you need to build a stronger,
+            healthier and fitter version of yourself.
+        </p>
+
+    </div>
+
+    <div class="service-container">
+
+        <!-- Service Card 1 -->
+
+        <div class="service-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61"
+                alt="Strength Training"
+            >
+
+            <h3>Strength Training</h3>
+
+            <p>
+                Build muscle, increase strength and
+                improve your physical performance.
+            </p>
+
+            <a href="#contact">Learn More</a>
+
+        </div>
+
+        <!-- Service Card 2 -->
+
+        <div class="service-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48"
+                alt="Personal Training"
+            >
+
+            <h3>Personal Training</h3>
+
+            <p>
+                Get personalized fitness guidance
+                from experienced trainers.
+            </p>
+
+            <a href="#contact">Learn More</a>
+
+        </div>
+
+        <!-- Service Card 3 -->
+
+        <div class="service-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c"
+                alt="Cardio Workout"
+            >
+
+            <h3>Cardio Workout</h3>
+
+            <p>
+                Improve stamina, heart health and
+                overall fitness with cardio.
+            </p>
+
+            <a href="#contact">Learn More</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Footer Section -->
+
+<footer class="footer" id="contact">
+
+    <div class="footer-container">
+
+        <!-- Brand Information -->
+
+        <div class="footer-box">
+
+            <h2>FitMantra</h2>
+
+            <p>
+                Transform Your Body,
+                Transform Your Life.
+            </p>
+
+        </div>
+
+        <!-- Quick Links -->
+
+        <div class="footer-box">
+
+            <h3>Quick Links</h3>
+
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+            </ul>
+
+        </div>
+
+        <!-- Contact Information -->
+
+        <div class="footer-box">
+
+            <h3>Contact Us</h3>
+
+            <p>Email: bhanuprakashpeddapuram@gmail.com</p>
+            <p>Phone: +91 7702557059</p>
+            <p>Location: Hyderabad, India</p>
+
+        </div>
+
+        <!-- Social Media Links -->
+
+        
+<div class="footer-box">
+
+    <h3>Follow Us</h3>
+
+    <ul>
+        <li>
+            <a href="https://www.instagram.com/bhan.yadvv/"
+               target="_blank" rel="noopener noreferrer">
+                Instagram
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.facebook.com/your_username/"
+               target="_blank" rel="noopener noreferrer">
+                Facebook
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.youtube.com/@BhanuPeddapuram"
+               target="_blank" rel="noopener noreferrer">
+                YouTube
+            </a>
+        </li>
+    </ul>
+
+</div>
+
+    </div>
+
+    <!-- Copyright -->
+
+    <div class="copyright">
+
+        <p>
+            &copy; 2026 FitMantra. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+<script>
+const menuToggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
+
+if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", function () {
+        const isOpen = navLinks.classList.toggle("show");
+
+        menuToggle.classList.toggle("active", isOpen);
+        menuToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    navLinks.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            navLinks.classList.remove("show");
+            menuToggle.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+        });
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            navLinks.classList.remove("show");
+            menuToggle.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+        }
+    });
+}
+</script>
+
+
+</body>
+
+</html>

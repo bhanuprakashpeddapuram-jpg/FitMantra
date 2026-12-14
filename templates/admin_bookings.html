@@ -1,0 +1,511 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Bookings | FitMantra</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101010;
+            color: #f5f5f5;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1350px;
+            margin: auto;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: white;
+        }
+
+        h1 span {
+            color: #FF6B00;
+        }
+
+        .subtitle {
+            color: #999;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        a, button {
+            display: inline-block;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-btn {
+            background: #292929;
+            color: white;
+            border: 1px solid #444;
+        }
+
+        .back-btn:hover {
+            background: #3a3a3a;
+        }
+
+        .filter-card {
+            background: #1a1a1a;
+            border: 1px solid #303030;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 22px;
+        }
+
+        .filter-card h2 {
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .filter-form {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        label {
+            color: #ddd;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        select {
+            padding: 11px 14px;
+            background: #252525;
+            border: 1px solid #414141;
+            border-radius: 6px;
+            color: white;
+            min-width: 180px;
+            outline: none;
+        }
+
+        select:focus {
+            border-color: #FF6B00;
+        }
+
+        .filter-btn {
+            background: #FF6B00;
+            color: white;
+        }
+
+        .filter-btn:hover {
+            background: #e65f00;
+        }
+
+        .table-card {
+            background: #1a1a1a;
+            border: 1px solid #303030;
+            border-radius: 12px;
+            padding: 22px;
+            overflow: hidden;
+        }
+
+        .table-heading {
+            margin-bottom: 18px;
+        }
+
+        .table-heading h2 {
+            font-size: 19px;
+            margin-bottom: 6px;
+        }
+
+        .table-heading p {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1100px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #252525;
+            color: #FF6B00;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        td {
+            color: #ddd;
+        }
+
+        tbody tr:hover {
+            background: #222;
+        }
+
+        .booking-id {
+            color: #FF6B00;
+            font-weight: bold;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .pending {
+            color: #fbbf24;
+            background: #3b2e12;
+        }
+
+        .approved {
+            color: #4ade80;
+            background: #123522;
+        }
+
+        .rejected {
+            color: #f87171;
+            background: #3b1919;
+        }
+
+        .cancelled {
+            color: #fb923c;
+            background: #3b2515;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .actions form {
+            margin: 0;
+        }
+
+        .approve {
+            background: #15803d;
+            color: white;
+        }
+
+        .approve:hover {
+            background: #166534;
+        }
+
+        .reject {
+            background: #dc2626;
+            color: white;
+        }
+
+        .reject:hover {
+            background: #b91c1c;
+        }
+
+        .cancel {
+            background: #ea580c;
+            color: white;
+        }
+
+        .cancel:hover {
+            background: #c2410c;
+        }
+
+        .no-action {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .message {
+            background: #123522;
+            color: #4ade80;
+            border: 1px solid #236b3c;
+            padding: 12px 15px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px;
+            color: #aaa;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 18px 12px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .top-bar {
+                align-items: flex-start;
+            }
+
+            .filter-form {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            select, .filter-btn {
+                width: 100%;
+            }
+
+            .table-card {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-bar">
+        <div>
+            <h1>Manage <span>Bookings</span></h1>
+            <p class="subtitle">
+                Review, approve, reject and manage trainer booking requests.
+            </p>
+        </div>
+
+        <a class="back-btn" href="{{ url_for('admin_dashboard') }}">
+            Back to Admin
+        </a>
+    </div>
+
+    <div class="filter-card">
+        <h2>Filter Bookings</h2>
+
+        <form method="GET" class="filter-form">
+
+            <label for="status">Booking Status:</label>
+
+            <select name="status" id="status">
+                <option value="All"
+                    {% if selected_status == 'All' %}selected{% endif %}>
+                    All Bookings
+                </option>
+
+                <option value="Pending"
+                    {% if selected_status == 'Pending' %}selected{% endif %}>
+                    Pending
+                </option>
+
+                <option value="Approved"
+                    {% if selected_status == 'Approved' %}selected{% endif %}>
+                    Approved
+                </option>
+
+                <option value="Rejected"
+                    {% if selected_status == 'Rejected' %}selected{% endif %}>
+                    Rejected
+                </option>
+
+                <option value="Cancelled"
+                    {% if selected_status == 'Cancelled' %}selected{% endif %}>
+                    Cancelled
+                </option>
+            </select>
+
+            <button type="submit" class="filter-btn">
+                Apply Filter
+            </button>
+
+        </form>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="table-card">
+
+        <div class="table-heading">
+            <h2>Trainer Booking Records</h2>
+            <p>Review customer requests and update their booking status.</p>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Trainer</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Notes</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for booking in bookings %}
+                    <tr>
+
+                        <td class="booking-id">
+                            #{{ booking.id }}
+                        </td>
+
+                        <td>{{ booking.customer_name }}</td>
+
+                        <td>{{ booking.trainer_name }}</td>
+
+                        <td>{{ booking.booking_date }}</td>
+
+                        <td>{{ booking.booking_time }}</td>
+
+                        <td>{{ booking.notes or '-' }}</td>
+
+                        <td>
+                            {% if booking.booking_status == 'Pending' %}
+                                <span class="status pending">Pending</span>
+
+                            {% elif booking.booking_status == 'Approved' %}
+                                <span class="status approved">Approved</span>
+
+                            {% elif booking.booking_status == 'Rejected' %}
+                                <span class="status rejected">Rejected</span>
+
+                            {% elif booking.booking_status == 'Cancelled' %}
+                                <span class="status cancelled">Cancelled</span>
+
+                            {% else %}
+                                <span class="status">{{ booking.booking_status }}</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="actions">
+
+                                {% if booking.booking_status == 'Pending' %}
+
+                                    <form method="POST"
+                                          action="{{ url_for('update_booking_status', booking_id=booking.id) }}"
+                                          onsubmit="return confirm('Approve this booking?');">
+
+                                        <input type="hidden"
+                                               name="csrf_token"
+                                               value="{{ csrf_token() }}">
+
+                                        <input type="hidden"
+                                               name="status"
+                                               value="Approved">
+
+                                        <button type="submit" class="approve">
+                                            Approve
+                                        </button>
+                                    </form>
+
+                                    <form method="POST"
+                                          action="{{ url_for('update_booking_status', booking_id=booking.id) }}"
+                                          onsubmit="return confirm('Reject this booking?');">
+
+                                        <input type="hidden"
+                                               name="csrf_token"
+                                               value="{{ csrf_token() }}">
+
+                                        <input type="hidden"
+                                               name="status"
+                                               value="Rejected">
+
+                                        <button type="submit" class="reject">
+                                            Reject
+                                        </button>
+                                    </form>
+
+                                {% elif booking.booking_status == 'Approved' %}
+
+                                    <form method="POST"
+                                          action="{{ url_for('update_booking_status', booking_id=booking.id) }}"
+                                          onsubmit="return confirm('Cancel this booking?');">
+
+                                        <input type="hidden"
+                                               name="csrf_token"
+                                               value="{{ csrf_token() }}">
+
+                                        <input type="hidden"
+                                               name="status"
+                                               value="Cancelled">
+
+                                        <button type="submit" class="cancel">
+                                            Cancel
+                                        </button>
+                                    </form>
+
+                                {% else %}
+
+                                    <span class="no-action">No actions</span>
+
+                                {% endif %}
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="8" class="empty-state">
+                            No bookings found for the selected status.
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

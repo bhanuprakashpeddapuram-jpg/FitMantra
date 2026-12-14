@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | FitMantra</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #101010;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 15px;
+        }
+
+        .profile-container {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .profile-card {
+            background: #1b1b1b;
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Profile Header */
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .profile-avatar {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: #FF6B00;
+            color: #101010;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            font-weight: bold;
+            margin: 0 auto 18px;
+        }
+
+        .profile-header .tagline {
+            color: #FF6B00;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .profile-header p:last-child {
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* Profile Information */
+
+        .section-title {
+            color: #FF6B00;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .profile-item {
+            margin-bottom: 20px;
+        }
+
+        .profile-item label {
+            display: block;
+            color: #aaa;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .profile-item p {
+            background: #252525;
+            border: 1px solid #383838;
+            padding: 14px;
+            border-radius: 7px;
+            color: #fff;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        /* Action Buttons */
+
+        .profile-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+            margin-top: 30px;
+        }
+
+        .action-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            text-decoration: none;
+            padding: 14px 12px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s ease;
+        }
+
+        .primary-btn {
+            background: #FF6B00;
+            color: #101010;
+            border: 1px solid #FF6B00;
+        }
+
+        .primary-btn:hover {
+            background: #e65f00;
+            border-color: #e65f00;
+            transform: translateY(-2px);
+        }
+
+        .secondary-btn {
+            background: #292929;
+            color: #fff;
+            border: 1px solid #444;
+        }
+
+        .secondary-btn:hover {
+            border-color: #FF6B00;
+            color: #FF6B00;
+            transform: translateY(-2px);
+        }
+
+        .dashboard-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            margin-top: 25px;
+            padding: 14px;
+            border: 1px solid #FF6B00;
+            border-radius: 7px;
+            color: #FF6B00;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s ease;
+        }
+
+        .dashboard-btn:hover {
+            background: #FF6B00;
+            color: #101010;
+        }
+
+        /* Mobile Responsive */
+
+        @media (max-width: 500px) {
+            body {
+                padding: 15px;
+            }
+
+            .profile-card {
+                padding: 25px 18px;
+            }
+
+            .profile-avatar {
+                width: 75px;
+                height: 75px;
+                font-size: 29px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .profile-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .action-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="profile-container">
+
+        <section class="profile-card">
+
+            <header class="profile-header">
+
+                <div class="profile-avatar">
+                    {{ user.full_name[0]|upper }}
+                </div>
+
+                <p class="tagline">FitMantra Member</p>
+
+                <h1>My Profile</h1>
+
+                <p>Manage your personal account information.</p>
+
+            </header>
+
+            <h2 class="section-title">Personal Information</h2>
+
+            <div class="profile-item">
+                <label>Full Name</label>
+                <p>{{ user.full_name }}</p>
+            </div>
+
+            <div class="profile-item">
+                <label>Email Address</label>
+                <p>{{ user.email }}</p>
+            </div>
+
+            <div class="profile-item">
+                <label>Account ID</label>
+                <p>{{ user.id }}</p>
+            </div>
+
+            <div class="profile-actions">
+
+                <a href="{{ url_for('edit_profile') }}"
+                   class="action-btn primary-btn">
+                    Edit Profile
+                </a>
+
+                <a href="{{ url_for('change_password') }}"
+                   class="action-btn secondary-btn">
+                    Change Password
+                </a>
+
+            </div>
+
+            <a href="{{ url_for('dashboard') }}"
+               class="dashboard-btn">
+                ← Back to Dashboard
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

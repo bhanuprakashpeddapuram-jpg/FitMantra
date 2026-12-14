@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Membership Plan | FitMantra</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #ff4d4d;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #e60000;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 15px;
+            color: #222;
+            text-decoration: none;
+        }
+
+        .message {
+            color: #d00;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Edit Membership Plan</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Plan Name</label>
+            <input
+                type="text"
+                name="plan_name"
+                value="{{ plan.plan_name }}"
+                maxlength="50"
+                required
+            >
+
+            <label>Duration (Months)</label>
+            <input
+                type="number"
+                name="duration_months"
+                value="{{ plan.duration_months }}"
+                min="1"
+                required
+            >
+
+            <label>Price (₹)</label>
+            <input
+                type="number"
+                name="price"
+                value="{{ plan.price }}"
+                min="0"
+                step="0.01"
+                required
+            >
+
+            <label>Description</label>
+            <textarea
+                name="description"
+                maxlength="255"
+                rows="4"
+            >{{ plan.description or '' }}</textarea>
+
+            <button type="submit">Update Membership Plan</button>
+
+        </form>
+
+        <a href="{{ url_for('admin_memberships') }}" class="back-btn">
+            ← Back to Membership Plans
+        </a>
+
+    </div>
+
+</body>
+</html>

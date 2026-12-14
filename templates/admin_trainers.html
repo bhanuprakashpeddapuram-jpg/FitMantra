@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Trainers | FitMantra</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101010;
+            color: #f5f5f5;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #fff;
+        }
+
+        h1 span {
+            color: #FF6B00;
+        }
+
+        .subtitle {
+            color: #aaa;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        a, button {
+            display: inline-block;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .add-btn {
+            background: #FF6B00;
+            color: white;
+        }
+
+        .add-btn:hover {
+            background: #e65f00;
+        }
+
+        .back-btn {
+            background: #292929;
+            color: white;
+            border: 1px solid #444;
+        }
+
+        .back-btn:hover {
+            background: #3a3a3a;
+        }
+
+        .table-card {
+            background: #1a1a1a;
+            border: 1px solid #303030;
+            border-radius: 12px;
+            padding: 22px;
+            overflow: hidden;
+        }
+
+        .table-heading {
+            margin-bottom: 18px;
+        }
+
+        .table-heading h2 {
+            font-size: 19px;
+            margin-bottom: 6px;
+        }
+
+        .table-heading p {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 950px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+            font-size: 13px;
+        }
+
+        th {
+            background: #252525;
+            color: #FF6B00;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            color: #ddd;
+        }
+
+        tbody tr:hover {
+            background: #222;
+        }
+
+        .trainer-name {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .status-active {
+            color: #4ade80;
+            background: #123522;
+        }
+
+        .status-inactive {
+            color: #f87171;
+            background: #3b1919;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .edit-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .edit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .deactivate-btn {
+            background: #dc2626;
+            color: white;
+        }
+
+        .deactivate-btn:hover {
+            background: #b91c1c;
+        }
+
+        .activate-btn {
+            background: #15803d;
+            color: white;
+        }
+
+        .activate-btn:hover {
+            background: #166534;
+        }
+
+        .message {
+            background: #123522;
+            color: #4ade80;
+            border: 1px solid #236b3c;
+            padding: 12px 15px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px;
+            color: #aaa;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 18px 12px;
+            }
+
+            .top-bar {
+                align-items: flex-start;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .top-actions {
+                width: 100%;
+            }
+
+            .top-actions a {
+                flex: 1;
+                text-align: center;
+            }
+
+            .table-card {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-bar">
+        <div>
+            <h1>Manage <span>Trainers</span></h1>
+            <p class="subtitle">Add, update and manage your FitMantra trainers.</p>
+        </div>
+
+        <div class="top-actions">
+            <a href="{{ url_for('add_trainer') }}" class="add-btn">
+                + Add Trainer
+            </a>
+
+            <a href="{{ url_for('admin_dashboard') }}" class="back-btn">
+                Back to Admin
+            </a>
+        </div>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="table-card">
+
+        <div class="table-heading">
+            <h2>Trainer Directory</h2>
+            <p>View trainer information and manage account status.</p>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Trainer Name</th>
+                        <th>Specialization</th>
+                        <th>Experience</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for trainer in trainers %}
+                    <tr>
+                        <td>{{ trainer.id }}</td>
+
+                        <td class="trainer-name">
+                            {{ trainer.trainer_name }}
+                        </td>
+
+                        <td>{{ trainer.specialization }}</td>
+
+                        <td>{{ trainer.experience_years }} years</td>
+
+                        <td>{{ trainer.email }}</td>
+
+                        <td>{{ trainer.phone }}</td>
+
+                        <td>
+                            {% if trainer.is_active %}
+                                <span class="status status-active">
+                                    Active
+                                </span>
+                            {% else %}
+                                <span class="status status-inactive">
+                                    Inactive
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="actions">
+
+                                <a class="edit-btn"
+                                   href="{{ url_for('edit_trainer', trainer_id=trainer.id) }}">
+                                    Edit
+                                </a>
+
+                                <form method="POST"
+                                      action="{{ url_for('toggle_trainer', trainer_id=trainer.id) }}"
+                                      onsubmit="return confirm('Change this trainer status?');">
+
+                                    <input type="hidden"
+                                           name="csrf_token"
+                                           value="{{ csrf_token() }}">
+
+                                    {% if trainer.is_active %}
+                                        <button type="submit" class="deactivate-btn">
+                                            Deactivate
+                                        </button>
+                                    {% else %}
+                                        <button type="submit" class="activate-btn">
+                                            Activate
+                                        </button>
+                                    {% endif %}
+
+                                </form>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="8" class="empty-state">
+                            No trainers found. Click Add Trainer to create your first trainer.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
