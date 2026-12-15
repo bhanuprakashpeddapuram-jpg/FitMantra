@@ -28,7 +28,7 @@ load_dotenv()
 
 # Create Flask application
 app = Flask(__name__)
-
+app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
 app.secret_key = os.getenv("SECRET_KEY")
 # Razorpay configuration
 razorpay_client = razorpay.Client(
